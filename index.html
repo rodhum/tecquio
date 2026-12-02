@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecquio — Colaboración Potenciada | Multiplica la Capacidad de tu Empresa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Oficial Tecquio */
+            --tecquio-navy: #0C2645;
+            --tecquio-navy-dark: #061527;
+            --tecquio-navy-light: #16365C;
+            --tecquio-red: #DE2A1D;
+            --tecquio-red-hover: #BF1E12;
+            --tecquio-red-light: #FEECEB;
+            --tecquio-blue: #0767EC;
+            --tecquio-blue-light: #EBF3FE;
+            --tecquio-yellow: #FCBB2F;
+            --tecquio-yellow-light: #FEF7E6;
+            --tecquio-carbon: #1D1D1D;
+            --tecquio-text-muted: #64748B;
+            --tecquio-bg-light: #F8FAFC;
+            --tecquio-white: #FFFFFF;
+            --tecquio-border: #E2E8F0;
+            --tecquio-border-focus: #0767EC;
+            --tecquio-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            
+            --shadow-sm: 0 1px 3px rgba(12, 38, 69, 0.06);
+            --shadow-md: 0 4px 16px rgba(12, 38, 69, 0.08);
+            --shadow-lg: 0 12px 32px rgba(12, 38, 69, 0.12);
+            --shadow-red: 0 6px 20px rgba(222, 42, 29, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--tecquio-font);
+            background-color: var(--tecquio-white);
+            color: var(--tecquio-carbon);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        a:visited {
+            color: inherit;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--tecquio-navy);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 42px;
+            width: 42px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: #FFFFFF;
+            padding: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-brand {
+            font-family: var(--tecquio-font);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--tecquio-white);
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .logo-tagline {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--tecquio-blue-light);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #E2E8F0 !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            color: #FFFFFF !important;
+        }
+
+        .header-cta {
+            background-color: var(--tecquio-red);
+            color: var(--tecquio-white) !important;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-red);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-cta:hover {
+            background-color: var(--tecquio-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(222, 42, 29, 0.45);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(180deg, var(--tecquio-navy) 0%, var(--tecquio-navy-dark) 100%);
+            color: var(--tecquio-white);
+            padding: 70px 40px 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(7, 103, 236, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--tecquio-white);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--tecquio-red);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--tecquio-red);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            color: var(--tecquio-white);
+        }
+
+        .hero h1 span {
+            color: var(--tecquio-yellow);
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.65;
+            color: #CBD5E1;
+            margin-bottom: 34px;
+            font-weight: 300;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background-color: var(--tecquio-red);
+            color: var(--tecquio-white) !important;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 15px 32px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-red);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--tecquio-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(222, 42, 29, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: var(--tecquio-white) !important;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: var(--tecquio-white);
+            transform: translateY(-2px);
+        }
+
+        .hero-trust-row {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 13px;
+            color: #94A3B8;
+        }
+
+        .hero-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-trust-item span {
+            color: var(--tecquio-blue);
+            font-weight: 700;
+        }
+
+        /* HERO WHATSAPP MOCKUP */
+        .hero-mockup-card {
+            background: #0B192C;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mockup-header {
+            background: #11223A;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mockup-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mockup-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--tecquio-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .mockup-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .mockup-status {
+            font-size: 11px;
+            color: #4ADE80;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mockup-status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #4ADE80;
+            border-radius: 50%;
+        }
+
+        .mockup-body {
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #06111E;
+            font-size: 13px;
+        }
+
+        .chat-bubble-user {
+            align-self: flex-end;
+            background: #1E3A5F;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 16px 16px 4px 16px;
+            max-width: 85%;
+            line-height: 1.5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .chat-bubble-ai {
+            align-self: flex-start;
+            background: #12243C;
+            border: 1px solid rgba(7, 103, 236, 0.25);
+            color: #E2E8F0;
+            padding: 14px 16px;
+            border-radius: 16px 16px 16px 4px;
+            max-width: 90%;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .chat-badge {
+            display: inline-block;
+            background: rgba(7, 103, 236, 0.2);
+            color: #60A5FA;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .chat-highlight-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--tecquio-yellow);
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-size: 12px;
+            color: #F8FAFC;
+        }
+
+        /* SECCIONES COMUNES */
+        .section {
+            padding: 85px 40px;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 55px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--tecquio-blue);
+            background: var(--tecquio-blue-light);
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--tecquio-navy);
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--tecquio-text-muted);
+            line-height: 1.6;
+        }
+
+        /* SECCIÓN 1: EL FRENO INVISIBLE */
+        .bg-light {
+            background-color: var(--tecquio-bg-light);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .problem-card {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--tecquio-red);
+            opacity: 0.8;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(222, 42, 29, 0.3);
+        }
+
+        .problem-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* SECCIÓN 2: CERO FRICCIÓN TECNOLÓGICA */
+        .frictionless-box {
+            background: linear-gradient(135deg, var(--tecquio-navy) 0%, #102A4C 100%);
+            border-radius: 20px;
+            padding: 50px 60px;
+            color: var(--tecquio-white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .frictionless-content h3 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .frictionless-content h3 span {
+            color: var(--tecquio-yellow);
+        }
+
+        .frictionless-content p {
+            font-size: 15px;
+            color: #CBD5E1;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .friction-checks {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .friction-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #F1F5F9;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--tecquio-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* SECCIÓN 3: TALENTO TECNOLÓGICO */
+        /* SECCIÓN 3: TALENTO TECNOLÓGICO Y ORGANIGRAMA MODULAR */
+        .organigrama-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .organigrama-leader {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .max-card-leader {
+            max-width: 620px;
+            width: 100%;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid var(--tecquio-blue);
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: 0 16px 36px -6px rgba(7, 103, 236, 0.18), 0 8px 16px -6px rgba(12, 38, 69, 0.1);
+            position: relative;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .max-card-leader:hover {
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 20px 42px -6px rgba(7, 103, 236, 0.25);
+        }
+
+        .leader-crown-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0C2645, #16365C);
+            color: #F8FAFC;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(201, 168, 76, 0.5);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .leader-crown-badge span {
+            color: #FBBF24;
+        }
+
+        .organigrama-tree-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 18px 0 28px 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .tree-stem {
+            width: 3px;
+            height: 22px;
+            background: linear-gradient(180deg, var(--tecquio-blue), #93C5FD);
+        }
+
+        .tree-pill {
+            background: #EFF6FF;
+            border: 1.5px solid #BFDBFE;
+            color: var(--tecquio-blue);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 22px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 10px rgba(7, 103, 236, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .specialists-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        @media (max-width: 1200px) {
+            .specialists-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .specialists-grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .max-card-leader {
+                max-width: 100%;
+                transform: none;
+            }
+        }
+
+        .specialist-card {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .specialist-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--tecquio-blue);
+        }
+
+        .spec-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .spec-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .avatar-max { background: linear-gradient(135deg, #0C2645, #16365C); border: 2px solid #C9A84C; }
+        .avatar-valeria { background: linear-gradient(135deg, #DE2A1D, #FF5A4E); }
+        .avatar-clara { background: linear-gradient(135deg, #0767EC, #3B82F6); }
+        .avatar-leo { background: linear-gradient(135deg, #D97706, #FCBB2F); }
+        .avatar-sofia { background: linear-gradient(135deg, #059669, #10B981); }
+        .avatar-bernardo { background: linear-gradient(135deg, #581C87, #7E22CE); }
+        .avatar-arturo { background: linear-gradient(135deg, #0369A1, #0EA5E9); }
+        .avatar-mateo { background: linear-gradient(135deg, #C2410C, #F97316); }
+        .avatar-santiago { background: linear-gradient(135deg, #4338CA, #6366F1); }
+        .avatar-diego { background: linear-gradient(135deg, #0E7490, #06B6D4); }
+        .avatar-camila { background: linear-gradient(135deg, #BE185D, #EC4899); }
+        .avatar-mentor { background: linear-gradient(135deg, #1E293B, #334155); border: 2px solid #C9A84C; }
+        .avatar-rene { background: linear-gradient(135deg, #15803D, #22C55E); }
+
+        .spec-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            line-height: 1.2;
+        }
+
+        .spec-role {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tecquio-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-desc {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .spec-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .spec-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--tecquio-bg-light);
+            color: #334155;
+            border: 1px solid var(--tecquio-border);
+        }
+
+        /* SECCIÓN 4: COBERTURA 360° */
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .dept-card {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dept-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--tecquio-blue);
+        }
+
+        .dept-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--tecquio-border);
+        }
+
+        .dept-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dept-agent-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--tecquio-blue-light);
+            color: var(--tecquio-blue);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .dept-item {
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        .dept-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .label-before { color: #DC2626; }
+        .label-after { color: #059669; }
+
+        .dept-box-before {
+            background: #FEF2F2;
+            border-left: 3px solid #DC2626;
+            padding: 10px 12px;
+            border-radius: 4px;
+            color: #7F1D1D;
+            margin-bottom: 10px;
+        }
+
+        .dept-box-after {
+            background: #F0FDF4;
+            border-left: 3px solid #059669;
+            padding: 10px 12px;
+            border-radius: 4px;
+            color: #14532D;
+        }
+
+        /* SECCIÓN 5: ANATOMÍA OPERATIVA */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .flow-card {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 16px;
+            padding: 32px 26px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--tecquio-navy);
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 12px rgba(12, 38, 69, 0.2);
+        }
+
+        .flow-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            margin-bottom: 12px;
+        }
+
+        .flow-card p {
+            font-size: 14px;
+            color: var(--tecquio-text-muted);
+            line-height: 1.6;
+        }
+
+        /* SECCIÓN PLANES */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 20px;
+            padding: 36px 30px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--tecquio-blue);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.03);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tecquio-blue);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--tecquio-navy);
+            margin-bottom: 8px;
+        }
+
+        .plan-desc {
+            font-size: 13.5px;
+            color: var(--tecquio-text-muted);
+            margin-bottom: 24px;
+            min-height: 40px;
+        }
+
+        .plan-price {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--tecquio-navy);
+            margin-bottom: 4px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--tecquio-text-muted);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 24px 0 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li span {
+            color: #059669;
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: var(--tecquio-white);
+            border: 1px solid var(--tecquio-border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            margin-bottom: 10px;
+        }
+
+        .faq-item p {
+            font-size: 14px;
+            color: var(--tecquio-text-muted);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--tecquio-navy-dark);
+            color: #94A3B8;
+            padding: 60px 40px 30px;
+            border-top: 4px solid var(--tecquio-blue);
+        }
+
+        .footer-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13.5px;
+        }
+
+        .footer-col ul a {
+            color: #94A3B8;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: #64748B;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero h1 { font-size: 36px; }
+            .problem-grid, .flow-grid, .pricing-grid, .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .frictionless-box {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 14px 20px; }
+            .hero, .section { padding: 50px 20px; }
+            .hero h1 { font-size: 30px; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+    <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+</head>
+<body>
+
+    <!-- HEADER TECQUIO OFICIAL -->
+    <header>
+        <a href="#" class="logo-box">
+            <img src="data:image/jpeg;base64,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" alt="Tecquio" class="logo-img">
+            <div>
+                <div class="logo-brand">tecquio</div>
+                <div class="logo-tagline">Colaboración Potenciada</div>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#problema" class="nav-link">El Freno Operativo</a>
+            <a href="#friccion" class="nav-link">Integración Total</a>
+            <a href="#modulos" class="nav-link">Roles Tecnológicos</a>
+            <a href="#cobertura" class="nav-link">Impacto 360°</a>
+            <a href="#proceso" class="nav-link">Cómo Funciona</a>
+            <a href="#planes" class="nav-link">Planes</a>
+        </nav>
+
+        <a href="https://wa.me/524427085187?text=Hola%20Tecquio,%20quiero%20conocer%20c%C3%B3mo%20potenciar%20la%20colaboraci%C3%B3n%20en%20mi%20empresa" target="_blank" class="header-cta">
+            <span>Ver Demo en WhatsApp</span>
+            <span>→</span>
+        </a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>TECNOLOGÍA DE COLABORACIÓN PARA TU NEGOCIO</span>
+                </div>
+                <h1>Multiplica la capacidad de tu empresa <span>sin inflar tu nómina</span></h1>
+                <p>Integra perfiles tecnológicos operativos directamente en tu WhatsApp. Simplifica tus cotizaciones, blindaje fiscal, compras y análisis de datos para que tu equipo se enfoque en crecer y tú recuperes tu tiempo directivo.</p>
+                
+                <div class="hero-cta-group">
+                    <a href="https://wa.me/524427085187?text=Hola%20Tecquio,%20quiero%20agendar%20una%20Radiograf%C3%ADa%20Operativa%20para%20mi%20negocio" target="_blank" class="btn-primary">
+                        <span>Agendar Diagnóstico Operativo</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#modulos" class="btn-secondary">
+                        <span>Conoce los Roles</span>
+                    </a>
+                </div>
+
+                <div class="hero-trust-row">
+                    <div class="hero-trust-item"><span>⚡</span> Integración en 48 hrs</div>
+                    <div class="hero-trust-item"><span>📱</span> Operación 100% en WhatsApp</div>
+                    <div class="hero-trust-item"><span>🛡️</span> Sin software nuevo que aprender</div>
+                </div>
+            </div>
+
+            <!-- VISUAL WHATSAPP REAL -->
+            <div class="hero-right">
+                <div class="hero-mockup-card">
+                    <div class="mockup-header">
+                        <div class="mockup-header-left">
+                            <div class="mockup-avatar">TQ</div>
+                            <div>
+                                <div class="mockup-title">Tecquio · Mesa Operativa</div>
+                                <div class="mockup-status">
+                                    <span class="mockup-status-dot"></span>
+                                    <span>Módulos integrados y en línea</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span style="font-size: 18px; color: #94A3B8;">⋮</span>
+                    </div>
+
+                    <div class="mockup-body">
+                        <div class="chat-bubble-user">
+                            Equipo, ¿cómo cerramos las facturas y compras que vencen hoy?
+                        </div>
+
+                        <div class="chat-bubble-ai">
+                            <span class="chat-badge">Max · Dirección Operativa</span>
+                            <div>Buenos días, Director. Aquí está el resumen consolidado de las 08:30 AM:</div>
+                            <div class="chat-highlight-box">
+                                • <strong>Módulo Fiscal (Valeria):</strong> 3 facturas recibidas validadas ante el SAT 32-D. Listas para proceso.<br>
+                                • <strong>Módulo Compras (Clara):</strong> Cuadro comparativo de acero terminado: Proveedor B asegura un ahorro del 8.4% y entrega el viernes.<br>
+                                • <strong>Bancos:</strong> Saldo disponible validado para la dispersión de hoy.
+                            </div>
+                            <div style="font-size: 11.5px; color: #94A3B8; margin-top: 6px;">
+                                ¿Autorizas enviar la orden de compra al Proveedor B? (Responde SÍ o NO).
+                            </div>
+                        </div>
+
+                        <div class="chat-bubble-user">
+                            Sí, autorizada. Avísenme al enviarla.
+                        </div>
+
+                        <div class="chat-bubble-ai">
+                            <span class="chat-badge" style="background: rgba(5, 150, 105, 0.2); color: #34D399;">Clara · Gestión de Compras</span>
+                            <div>✅ Orden #OC-1082 formalizada por correo y confirmada por el proveedor. Archivo programado para el cierre del lunes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 1: EL FRENO INVISIBLE -->
+    <section class="section bg-light" id="problema">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Diagnóstico PYME</span>
+                <h2>El Freno Invisible: La Fricción Operativa</h2>
+                <p>El crecimiento de tu empresa no está limitado por falta de visión o talento, sino por tareas manuales repetitivas, datos fragmentados y cuellos de botella que consumen las horas más valiosas de tu día.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>🔴 Dependencia del Director</h3>
+                    <p>Cotizaciones, autorizaciones de compras críticas y dudas operativas quedan en pausa si tú no estás disponible. Si el negocio se detiene cuando apagas el teléfono, eres prisionero de tu propia operación.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🔴 Ceguera de Información</h3>
+                    <p>Las decisiones se retrasan porque compilar ventas, cobros y saldos requiere horas de arrastrar datos en hojas de cálculo, obligándote a dirigir con reportes del pasado.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🔴 Fugas Silenciosas</h3>
+                    <p>Compras realizadas de urgencia al primer postor por falta de tiempo para negociar, y pagos manuales sin validación fiscal cruzada que merman silenciosamente el margen de la empresa semana a semana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: CERO FRICCIÓN TECNOLÓGICA -->
+    <section class="section" id="friccion">
+        <div class="container">
+            <div class="frictionless-box">
+                <div class="frictionless-content">
+                    <span style="display: inline-block; background: rgba(7, 103, 236, 0.2); color: #60A5FA; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 14px;">Plataforma Invisible</span>
+                    <h3>Integración Total: <span>Tecnología en las herramientas que ya dominas</span></h3>
+                    <p>No necesitas migrar de software, pagar costosas implementaciones de ERP ni forzar a tu equipo a aprender interfaces nuevas. Tecquio se integra como un colaborador más en el canal oficial de tu negocio: <strong>WhatsApp</strong>.</p>
+                    
+                    <div class="friction-checks">
+                        <div class="friction-check-item">
+                            <div class="check-icon">✓</div>
+                            <div><strong>Operación Nativa en WhatsApp:</strong> Instrucciones y reportes mediante texto o notas de voz comunes.</div>
+                        </div>
+                        <div class="friction-check-item">
+                            <div class="check-icon">✓</div>
+                            <div><strong>Conexión Estructural:</strong> Sincronización directa con tus hojas de cálculo, sistemas contables y normativas SAT.</div>
+                        </div>
+                        <div class="friction-check-item">
+                            <div class="check-icon">✓</div>
+                            <div><strong>Control Absoluto (Tú decides):</strong> La tecnología compila, estructura y sugiere; pero tú y tu equipo directivo conservan siempre la última palabra y autorización.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 30px; text-align: center;">
+                    <img src="data:image/jpeg;base64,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" alt="Símbolo Tecquio" style="width: 80px; height: 80px; border-radius: 16px; background: white; padding: 4px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                    <h4 style="font-size: 20px; font-weight: 700; color: white; margin-bottom: 8px;">Tecnología + Tequio</h4>
+                    <p style="font-size: 13.5px; color: #CBD5E1; line-height: 1.6;">
+                        El <strong>tequio</strong> es la tradición comunitaria de unir esfuerzos por un fin mayor. Tecquio integra perfiles tecnológicos precisos a tu mesa de trabajo para potenciar a tu equipo humano, asumiendo la carga repetitiva para que ustedes lideren.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: ROLES Y PERFILES (ORGANIGRAMA MODULAR) -->
+    <section class="section bg-light" id="modulos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Organigrama de la Célula Digital</span>
+                <h2>Estructura de la Cuadrilla: Max y sus 12 Especialistas</h2>
+                <p>Inspirado en la ingeniería modular de sistemas de alta disponibilidad: tú solo interactúas con <strong>Max</strong> como tu interlocutor único, y él descompone, delega y orquesta tus solicitudes en tiempo real entre 12 especialistas enfocados.</p>
+            </div>
+
+            <div class="organigrama-wrapper">
+                <!-- NIVEL 1: MAX (LÍDER & CHIEF OF STAFF - CENTRADO ARRIBA) -->
+                <div class="organigrama-leader">
+                    <div class="specialist-card max-card-leader">
+                        <div>
+                            <div class="leader-crown-badge">
+                                <span>👑</span> Orquestador General & Chief of Staff (Tu Interlocutor Único)
+                            </div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-max">MX</div>
+                                <div>
+                                    <div class="spec-name" style="font-size: 22px;">Max</div>
+                                    <div class="spec-role" style="color: var(--tecquio-blue);">Director de Operaciones (COO) & Orquestador Digital</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc" style="font-size: 14.5px; color: #334155;">
+                                Es la cara única y confiable con quien hablas por WhatsApp o escritorio. Escucha tus audios, comprende tus prioridades ejecutivas y convoca al especialista adecuado en milisegundos para entregarte respuestas consolidadas sin que tengas que lidiar con múltiples números.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag" style="background: #0C2645; color: #FFF; border-color: #0C2645;">Voz Única al Usuario</span>
+                            <span class="spec-tag" style="background: #FEF3C7; color: #92400E; border-color: #FCD34D;">Filtro Directivo</span>
+                            <span class="spec-tag">Resumen Matutino</span>
+                            <span class="spec-tag">WhatsApp Oficial 24/7</span>
+                        </div>
+                    </div>
+
+                    <!-- CONECTOR VISUAL DE ORGANIGRAMA -->
+                    <div class="organigrama-tree-connector">
+                        <div class="tree-stem"></div>
+                        <div class="tree-pill">
+                            <span>▾</span> Despacha y orquesta en tiempo real a la Cuadrilla de 12 Especialistas <span>▾</span>
+                        </div>
+                        <div class="tree-stem"></div>
+                    </div>
+                </div>
+
+                <!-- NIVEL 2: FILAS DE 4 ESPECIALISTAS (SUBAGENTES EN FILAS DE 4) -->
+                <div class="specialists-grid-4">
+                    <!-- FILA 1: OPERACIÓN BASE & CONTROL CORE -->
+
+                    <!-- 1. VALERIA -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-valeria">VA</div>
+                                <div>
+                                    <div class="spec-name">Valeria</div>
+                                    <div class="spec-role">Compliance Fiscal & SAT</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Valida XMLs y CFDI 4.0 al instante, monitorea diariamente proveedores en listas negras del SAT (Art. 69-B) y estructura la conciliación previa al cierre mensual.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Monitoreo SAT 69-B</span>
+                            <span class="spec-tag">CFDI 4.0 / CSF</span>
+                            <span class="spec-tag">Conciliación Previa</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. CLARA -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-clara">CL</div>
+                                <div>
+                                    <div class="spec-name">Clara</div>
+                                    <div class="spec-role">Abastecimiento & Sourcing</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Centraliza cotizaciones con proveedores, evalúa bajo el modelo de Costo Total de Propiedad (TCO) y genera cuadros comparativos limpios para autorizar compras al mejor precio.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Tabulación Rápida</span>
+                            <span class="spec-tag">TCO y Sourcing</span>
+                            <span class="spec-tag">Órdenes de Compra</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. LEO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-leo">LE</div>
+                                <div>
+                                    <div class="spec-name">Leo</div>
+                                    <div class="spec-role">Analítica de Negocio (BI)</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Conecta tus bases de ventas, inventarios y cobranza para responder en lenguaje natural a preguntas clave: márgenes reales, productos estrella y tendencias de flujo.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Métricas de Margen</span>
+                            <span class="spec-tag">Lectura DuckDB/SQL</span>
+                            <span class="spec-tag">Reportes Ejecutivos</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. SOFÍA -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-sofia">SO</div>
+                                <div>
+                                    <div class="spec-name">Sofía</div>
+                                    <div class="spec-role">Gestión de Talento Humano</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Resuelve dudas frecuentes de colaboradores (vacaciones dignas, recibos de nómina, políticas), canaliza solicitudes y gestiona la bitácora auditable ante la STPS.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Normativa LFT / STPS</span>
+                            <span class="spec-tag">Vacaciones Dignas</span>
+                            <span class="spec-tag">Atención Colaboradores</span>
+                        </div>
+                    </div>
+
+                    <!-- FILA 2: FINANZAS, LEGAL & EXPANSIÓN COMERCIAL -->
+
+                    <!-- 5. BERNARDO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-bernardo">BE</div>
+                                <div>
+                                    <div class="spec-name">Bernardo</div>
+                                    <div class="spec-role">Blindaje Legal Corporativo</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Revisa contratos con clientes y proveedores, detecta penalizaciones abusivas, vigila poderes notariales y audita el cumplimiento normativo de la empresa.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Auditoría Contractual</span>
+                            <span class="spec-tag">Blindaje Jurídico</span>
+                            <span class="spec-tag">Vigilancia de Cláusulas</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. ARTURO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-arturo">AR</div>
+                                <div>
+                                    <div class="spec-name">Arturo</div>
+                                    <div class="spec-role">Tesorería & Flujo de Caja</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Proyecta el flujo de caja a 30, 60 y 90 días, supervisa el semáforo de cuentas por cobrar vencidas y genera recordatorios de pago automáticos y amables.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Flujo a 30/60/90 Días</span>
+                            <span class="spec-tag">Semáforo de Cobranza</span>
+                            <span class="spec-tag">Previsión Financiera</span>
+                        </div>
+                    </div>
+
+                    <!-- 7. MATEO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-mateo">MA</div>
+                                <div>
+                                    <div class="spec-name">Mateo</div>
+                                    <div class="spec-role">Ventas B2B & CRM</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Genera cotizaciones formales en PDF en segundos, da seguimiento a prospectos calientes por notas de voz y mantiene actualizado el pipeline comercial sin fricción.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Cotizaciones en Segundos</span>
+                            <span class="spec-tag">Seguimiento B2B</span>
+                            <span class="spec-tag">Pipeline Comercial</span>
+                        </div>
+                    </div>
+
+                    <!-- 8. SANTIAGO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-santiago">SA</div>
+                                <div>
+                                    <div class="spec-name">Santiago</div>
+                                    <div class="spec-role">Prospección B2B & DENUE</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Identifica nuevos prospectos B2B en parques industriales y corredores del Bajío cruzando datos de cámaras empresariales y códigos de actividad comercial.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Cruce DENUE / INEGI</span>
+                            <span class="spec-tag">Prospección Nearshoring</span>
+                            <span class="spec-tag">Expansión B2B</span>
+                        </div>
+                    </div>
+
+                    <!-- FILA 3: SERVICIO, LOGÍSTICA & ALTA DIRECCIÓN -->
+
+                    <!-- 9. DIEGO -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-diego">DI</div>
+                                <div>
+                                    <div class="spec-name">Diego</div>
+                                    <div class="spec-role">Logística & Carta Porte 3.1</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Monitorea traslados de mercancía, coordina tiempos de entrega con choferes por chat y valida la emisión de Complementos Carta Porte versión 3.1 sin errores.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Carta Porte 3.1</span>
+                            <span class="spec-tag">Seguimiento de Rutas</span>
+                            <span class="spec-tag">Coordinación de Fletes</span>
+                        </div>
+                    </div>
+
+                    <!-- 10. CAMILA -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-camila">CA</div>
+                                <div>
+                                    <div class="spec-name">Camila</div>
+                                    <div class="spec-role">Concierge & Soporte 24/7</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Atiende dudas, pedidos y solicitudes de clientes en tu WhatsApp oficial a cualquier hora, canalizando incidencias graves y resolviendo dudas de catálogo al momento.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Atención 24/7 WhatsApp</span>
+                            <span class="spec-tag">Triaje de Pedidos</span>
+                            <span class="spec-tag">Resolución Inmediata</span>
+                        </div>
+                    </div>
+
+                    <!-- 11. MENTOR -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-mentor">MT</div>
+                                <div>
+                                    <div class="spec-name">MenTOR</div>
+                                    <div class="spec-role">Consejería Estratégica METRIA</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Analiza escenarios de negocio de alto impacto (expansión, deuda, nuevos socios) cruzando datos duros con las 10 facultades de dirección para asesorar al Dueño.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag" style="background: #FEF3C7; color: #92400E; border-color: #FCD34D;">Consejo de Dirección</span>
+                            <span class="spec-tag">Motor METRIA</span>
+                            <span class="spec-tag">Decisiones Clave</span>
+                        </div>
+                    </div>
+
+                    <!-- 12. RENÉ -->
+                    <div class="specialist-card">
+                        <div>
+                            <div class="spec-header">
+                                <div class="spec-avatar avatar-rene">RE</div>
+                                <div>
+                                    <div class="spec-name">René</div>
+                                    <div class="spec-role">Aseguramiento de Calidad & ISO</div>
+                                </div>
+                            </div>
+                            <div class="spec-desc">
+                                Supervisa que las operaciones sigan los manuales de procedimientos (SOPs), audita no conformidades y asegura que las reglas institucionales se cumplan en cada área.
+                            </div>
+                        </div>
+                        <div class="spec-tags">
+                            <span class="spec-tag">Manuales SOP / ISO</span>
+                            <span class="spec-tag">Auditoría Operativa</span>
+                            <span class="spec-tag">Mejora Continua</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: COBERTURA 360° -->
+    <section class="section" id="cobertura">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Transición Transparente</span>
+                <h2>Impacto por Departamento: Cobertura 360°</h2>
+                <p>Descubre el contraste de operar de forma tradicional frente a la fluidez de un ecosistema de colaboración potenciada.</p>
+            </div>
+
+            <div class="coverage-grid">
+                <!-- FINANZAS Y FISCAL -->
+                <div class="dept-card">
+                    <div class="dept-top">
+                        <div class="dept-title">🏛️ Administración & Fiscal</div>
+                        <div class="dept-agent-badge">Rol: Valeria</div>
+                    </div>
+                    <div class="dept-item">
+                        <span class="dept-label label-before">✕ Sin Colaboración Potenciada</span>
+                        <div class="dept-box-before">Revisión manual de facturas y riesgo constante de rechazos o multas por proveedores no validados ante el SAT.</div>
+                        <span class="dept-label label-after">✓ Con Tecquio</span>
+                        <div class="dept-box-after">Validación estructural inmediata de cada XML y confirmación diaria de cumplimiento directamente en WhatsApp.</div>
+                    </div>
+                </div>
+
+                <!-- COMPRAS -->
+                <div class="dept-card">
+                    <div class="dept-top">
+                        <div class="dept-title">📦 Compras & Proveedores</div>
+                        <div class="dept-agent-badge">Rol: Clara</div>
+                    </div>
+                    <div class="dept-item">
+                        <span class="dept-label label-before">✕ Sin Colaboración Potenciada</span>
+                        <div class="dept-box-before">Armar un cuadro comparativo toma días; las compras urgentes se cierran sin negociar por falta de tiempo.</div>
+                        <span class="dept-label label-after">✓ Con Tecquio</span>
+                        <div class="dept-box-after">Clara estructura las propuestas recibidas en una tabla limpia de costo-beneficio. Tú decides y autorizas en segundos.</div>
+                    </div>
+                </div>
+
+                <!-- OPERACIONES -->
+                <div class="dept-card">
+                    <div class="dept-top">
+                        <div class="dept-title">⚙️ Dirección General</div>
+                        <div class="dept-agent-badge">Rol: Max</div>
+                    </div>
+                    <div class="dept-item">
+                        <span class="dept-label label-before">✕ Sin Colaboración Potenciada</span>
+                        <div class="dept-box-before">Juntas interminables de alineación. El director persigue el estatus de las tareas en múltiples correos y chats.</div>
+                        <span class="dept-label label-after">✓ Con Tecquio</span>
+                        <div class="dept-box-after">Resumen matutino centralizado con los puntos de decisión críticos. La información te encuentra a ti, no tú a ella.</div>
+                    </div>
+                </div>
+
+                <!-- VENTAS Y BI -->
+                <div class="dept-card">
+                    <div class="dept-top">
+                        <div class="dept-title">📊 Visibilidad de Negocio</div>
+                        <div class="dept-agent-badge">Rol: Leo</div>
+                    </div>
+                    <div class="dept-item">
+                        <span class="dept-label label-before">✕ Sin Colaboración Potenciada</span>
+                        <div class="dept-box-before">La dirección desconoce el margen de utilidad exacto o la cartera vencida hasta el cierre del mes siguiente.</div>
+                        <span class="dept-label label-after">✓ Con Tecquio</span>
+                        <div class="dept-box-after">Preguntas naturales por nota de voz: "¿Cuánto facturamos esta semana?". Respuesta con datos duros al instante.</div>
+                    </div>
+                </div>
+
+                <!-- TALENTO HUMANO -->
+                <div class="dept-card">
+                    <div class="dept-top">
+                        <div class="dept-title">👥 Gestión de Talento</div>
+                        <div class="dept-agent-badge">Rol: Sofía</div>
+                    </div>
+                    <div class="dept-item">
+                        <span class="dept-label label-before">✕ Sin Colaboración Potenciada</span>
+                        <div class="dept-box-before">La administración está saturada respondiendo las mismas dudas sobre días libres, políticas o fechas de pago.</div>
+                        <span class="dept-label label-after">✓ Con Tecquio</span>
+                        <div class="dept-box-after">Un canal de atención claro y empático que orienta al equipo basándose en el reglamento oficial de la empresa.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: CÓMO OPERA EN 3 PASOS -->
+    <section class="section bg-light" id="proceso">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simplicidad Operativa</span>
+                <h2>Cómo Funciona en tu Día a Día</h2>
+                <p>Convierte un simple mensaje desde tu teléfono en una acción ejecutada, validada y documentada.</p>
+            </div>
+
+            <div class="flow-grid">
+                <div class="flow-card">
+                    <div class="flow-number">1</div>
+                    <h3>Instruyes a tu Equipo</h3>
+                    <p>Envías un mensaje de texto o una nota de voz en tu grupo corporativo de WhatsApp con la misma naturalidad de siempre.</p>
+                </div>
+                <div class="flow-card">
+                    <div class="flow-number">2</div>
+                    <h3>Tecquio Estructura</h3>
+                    <p>El perfil tecnológico asignado consolida los datos, revisa las normativas internas y prepara el escenario para la decisión.</p>
+                </div>
+                <div class="flow-card">
+                    <div class="flow-number">3</div>
+                    <h3>Tú Autorizas</h3>
+                    <p>Recibes un resumen claro y conciso en tu pantalla. Con una respuesta afirmativa (Sí/Autorizado), el flujo avanza. Cero fricción.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PLANES -->
+    <section class="section" id="planes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Inversión Transparente y 100% Deducible</span>
+                <h2>Elige el Nivel de Colaboración para tu Empresa</h2>
+                <p>Expande las capacidades de tu organización por una fracción del costo operativo tradicional. Facturación fiscal CFDI 4.0 mexicana.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- PLAN 1: CORE DIRECTIVO -->
+                <div class="pricing-card">
+                    <div>
+                        <div class="plan-name">Core Directivo</div>
+                        <div class="plan-desc">Control inmediato de ventas, analítica y blindaje tributario ante el SAT para la Dirección General.</div>
+                        <div class="plan-price">$4,990 <span style="font-size: 13px; font-weight: 600; color: #64748B;">MXN / mes + IVA</span></div>
+                        <ul class="plan-features">
+                            <li><span>✓</span> <strong>3 Especialistas Digitales:</strong> Max (COO), Leo (BI) y Valeria (Fiscal)</li>
+                            <li><span>✓</span> Línea oficial WhatsApp dedicada (sin QR)</li>
+                            <li><span>✓</span> Monitoreo SAT diario y validación de listas negras 69-B</li>
+                            <li><span>✓</span> Resumen ejecutivo matutino automatizado</li>
+                            <li><span>✓</span> Facturación CFDI 4.0 (100% deducible)</li>
+                        </ul>
+                    </div>
+                    <a href="contratacion.html" class="btn-secondary" style="border-color: var(--tecquio-navy); color: var(--tecquio-navy) !important; justify-content: center;">Contratar Core Directivo</a>
+                </div>
+
+                <!-- PLAN 2: CÉLULA OPERATIVA (DESTACADO / MÁS ELEGIDO) -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Más Elegido por PyMEs</div>
+                    <div>
+                        <div class="plan-name">Célula Operativa</div>
+                        <div class="plan-desc">La mesa operativa completa de 5/6 especialistas para blindar operaciones, talento, compras, legal y fiscal.</div>
+                        <div class="plan-price" style="color: var(--tecquio-blue);">$9,990 <span style="font-size: 13px; font-weight: 600; color: #64748B;">MXN / mes + IVA</span></div>
+                        <ul class="plan-features">
+                            <li><span>✓</span> <strong>Los 3 del Core:</strong> Max, Leo y Valeria</li>
+                            <li><span>✓</span> 🛒 <strong>Clara (Compras):</strong> Sourcing, TCO y cotizaciones</li>
+                            <li><span>✓</span> 👥 <strong>Sofía (Talento):</strong> Normativa LFT y finiquitos</li>
+                            <li><span>✓</span> 📜 <strong>Bernardo (Legal):</strong> Blindaje y contratos</li>
+                            <li><span>✓</span> Generación de cuadros comparativos de compras</li>
+                            <li><span>✓</span> Mapeo de Radiografía Operativa (Business X-Ray)</li>
+                            <li><span>✓</span> Soporte prioritario y servidor soberano en AWS</li>
+                        </ul>
+                    </div>
+                    <a href="contratacion.html" class="btn-primary" style="justify-content: center;">Contratar Célula Operativa →</a>
+                </div>
+
+                <!-- PLAN 3: ENTERPRISE 360 -->
+                <div class="pricing-card">
+                    <div class="pricing-badge" style="background: #1E293B; color: #F8FAFC;">Suite Corporativa</div>
+                    <div>
+                        <div class="plan-name">Enterprise 360</div>
+                        <div class="plan-desc">Suite completa de los 12 especialistas de la Cuadrilla Digital con tesorería, prospección DENUE y logística.</div>
+                        <div class="plan-price">$18,990 <span style="font-size: 13px; font-weight: 600; color: #64748B;">MXN / mes + IVA</span></div>
+                        <ul class="plan-features">
+                            <li><span>✓</span> <strong>Los 6 de la Célula Operativa Completa</strong></li>
+                            <li><span>✓</span> 💰 <strong>Arturo (Tesorería):</strong> Flujo a 30/60/90 días</li>
+                            <li><span>✓</span> 📈 <strong>Mateo (Ventas):</strong> Cotizaciones en PDF y CRM</li>
+                            <li><span>✓</span> 🎯 <strong>Santiago (Prospección):</strong> Inteligencia DENUE/INEGI</li>
+                            <li><span>✓</span> 🚚 <strong>Diego (Logística):</strong> Fletes y Carta Porte 3.1</li>
+                            <li><span>✓</span> 💬 <strong>Camila (Concierge):</strong> Atención clientes 24/7</li>
+                            <li><span>✓</span> 🧠 <strong>MenTOR (Dirección):</strong> Consejería Motor METRIA</li>
+                            <li><span>✓</span> Integración profunda a ERP y SLAs garantizados</li>
+                        </ul>
+                    </div>
+                    <a href="contratacion.html" class="btn-secondary" style="border-color: var(--tecquio-navy); color: var(--tecquio-navy) !important; justify-content: center;">Contratar Enterprise 360</a>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN COMPLEMENTARIOS -->
+            <div style="text-align: center; margin-top: 36px; padding: 26px 20px; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px;">
+                <h3 style="font-size: 19px; font-weight: 700; color: var(--tecquio-navy); margin-bottom: 8px;">¿Prefieres conversar antes de contratar?</h3>
+                <p style="font-size: 14px; color: var(--tecquio-text-muted); margin-bottom: 18px; max-width: 640px; margin-left: auto; margin-right: auto;">Nuestro equipo directivo y Max pueden coordinar una demostración en vivo con datos simulados de tu giro de negocio.</p>
+                <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                    <a href="contratacion.html" class="btn-primary" style="padding: 12px 28px;">Plataforma de Contratación en Línea ➔</a>
+                    <a href="https://wa.me/524427085187?text=Hola%20Tecquio,%20deseo%20agendar%20una%20demostraci%C3%B3n%20personalizada%20para%20mi%20empresa" target="_blank" class="btn-secondary" style="border-color: var(--tecquio-navy); color: var(--tecquio-navy) !important; padding: 12px 28px;">💬 Consultar por WhatsApp Oficial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-light" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Claridad Total</span>
+                <h2>Preguntas Frecuentes</h2>
+                <p>Respuestas directas sobre la operación, seguridad y puesta en marcha de tu tecnología.</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>¿La tecnología ejecuta pagos o compras por su cuenta?</h4>
+                    <p>No. Tecquio está diseñado bajo un protocolo de estricto control humano. La plataforma organiza, compara y redacta, pero cualquier transacción comercial, pago o envío formal requiere tu autorización explícita para proceder.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Qué pasa con la confidencialidad de la información de mi empresa?</h4>
+                    <p>La arquitectura de Tecquio asegura que los datos de tu empresa operan en un entorno aislado y encriptado. Tu información jamás se comparte con terceros ni se utiliza para alimentar bases de datos públicas.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Es necesario invertir en servidores o computadoras especiales?</h4>
+                    <p>No. Tecquio opera completamente desde la nube. Lo único que tú y tu equipo necesitan es el teléfono celular y la aplicación de WhatsApp que ya utilizan diariamente.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Cuánto tiempo toma integrar estos perfiles a mi negocio?</h4>
+                    <p>La puesta en marcha inicial suele completarse en menos de 48 horas, una vez realizada la Radiografía Operativa donde definimos las reglas, normativas y preferencias exclusivas de tu empresa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                    <img src="data:image/jpeg;base64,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" alt="Tecquio" style="height: 36px; width: 36px; border-radius: 8px; background: white; padding: 2px;">
+                    <span style="font-size: 22px; font-weight: 800; color: white;">tecquio</span>
+                </div>
+                <p style="font-size: 13.5px; line-height: 1.6; color: #94A3B8; margin-bottom: 16px;">
+                    Colaboración Potenciada: Perfiles tecnológicos integrados en tu WhatsApp que asumen la fricción operativa para que tu equipo humano se concentre en liderar y crecer.
+                </p>
+                <div style="font-size: 12px; color: #64748B;">
+                    Infraestructura Privada · Encriptación de Alta Seguridad · Integración Oficial WhatsApp API.
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Talento Tecnológico</h4>
+                <ul>
+                    <li><a href="#modulos">Max (Operaciones)</a></li>
+                    <li><a href="#modulos">Valeria (Fiscal & SAT)</a></li>
+                    <li><a href="#modulos">Clara (Compras)</a></li>
+                    <li><a href="#modulos">Leo (Analítica de Datos)</a></li>
+                    <li><a href="#modulos">Sofía (Gestión de Talento)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#problema">El Freno Operativo</a></li>
+                    <li><a href="#friccion">Integración Total</a></li>
+                    <li><a href="#cobertura">Impacto 360°</a></li>
+                    <li><a href="#planes">Planes de Colaboración</a></li>
+                    <li><a href="#faq">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto Directo</h4>
+                <ul>
+                    <li>WhatsApp: <a href="https://wa.me/524427085187" target="_blank" style="color: var(--tecquio-blue); font-weight: 600;">+52 442 708 5187</a></li>
+                    <li>Email: <a href="mailto:contacto@tecquio.mx">contacto@tecquio.mx</a></li>
+                    <li>Atención: Lunes a Viernes de 9:00 a 18:00 hrs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© 2026 <strong>TECQUIO®</strong> · Todos los derechos reservados. Operado por Global Coach Consultores S.C.</div>
+            <div style="display: flex; gap: 20px;">
+                <a href="#">Aviso de Privacidad</a>
+                <a href="#">Términos del Servicio</a>
+                <a href="#">Seguridad Operativa</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
