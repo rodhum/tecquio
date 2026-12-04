@@ -685,6 +685,7 @@
                     <span class="price-period" id="period-core">MXN / mes + IVA</span>
                 </div>
                 <ul class="agent-list">
+                    <li class="agent-item"><span class="agent-item-icon">👥</span> <strong>Hasta 5 usuarios internos autorizados</strong> (WhatsApp / Telegram)</li>
                     <li class="agent-item"><span class="agent-item-icon">👔</span> <strong>Módulo de Dirección Operativa (Rol: Max):</strong> Chief of Staff y Coordinación</li>
                     <li class="agent-item"><span class="agent-item-icon">📊</span> <strong>Módulo de Analítica de Negocio (Rol: Leo):</strong> Tableros DuckDB y Métricas</li>
                     <li class="agent-item"><span class="agent-item-icon">⚖️</span> <strong>Módulo de Compliance Fiscal & SAT (Rol: Valeria):</strong> Auditoría CFDI 4.0 y SAT</li>
@@ -703,6 +704,7 @@
                     <span class="price-period" id="period-squad">MXN / mes + IVA</span>
                 </div>
                 <ul class="agent-list">
+                    <li class="agent-item"><span class="agent-item-icon">👥</span> <strong>Hasta 10 usuarios internos autorizados</strong> (WhatsApp / Telegram)</li>
                     <li class="agent-item"><span class="agent-item-icon">👔</span> <strong>Módulo de Dirección Operativa (Rol: Max):</strong> Chief of Staff y Coordinación</li>
                     <li class="agent-item"><span class="agent-item-icon">📊</span> <strong>Módulo de Analítica de Negocio (Rol: Leo):</strong> Ventas, Rentabilidad y DuckDB</li>
                     <li class="agent-item"><span class="agent-item-icon">👥</span> <strong>Módulo de Gestión de Talento Humano (Rol: Sofía):</strong> Finiquitos LFT y Asistencias</li>
@@ -722,6 +724,7 @@
                     <span class="price-period" id="period-enterprise">MXN / mes + IVA</span>
                 </div>
                 <ul class="agent-list">
+                    <li class="agent-item"><span class="agent-item-icon">👥</span> <strong>Hasta 20 usuarios internos autorizados</strong> (WhatsApp / Telegram)*</li>
                     <li class="agent-item"><span class="agent-item-icon">⭐️</span> <strong>Los 5 de la Célula Operativa</strong></li>
                     <li class="agent-item"><span class="agent-item-icon">💰</span> <strong>Módulo de Tesorería Estratégica (Rol: Arturo):</strong> Flujo a 90 días</li>
                     <li class="agent-item"><span class="agent-item-icon">📈</span> <strong>Módulo de Cotizaciones Rápidas (Rol: Mateo):</strong> Cotizaciones en < 5 min</li>
@@ -733,11 +736,19 @@
             </div>
         </div>
 
-        <!-- Nota de Alcance Operativo y Generación Multimedia -->
-        <div style="margin: 0 0 28px 0; padding: 16px 20px; background: #FFFBEB; border: 1.5px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 12px; display: flex; align-items: flex-start; gap: 12px;">
-            <div style="font-size: 19px; line-height: 1.2; flex-shrink: 0;">🎨</div>
-            <div style="font-size: 13.5px; color: #334155; line-height: 1.55;">
-                <strong style="color: #0C2645;">Nota sobre Generación Multimedia (Costo Adicional):</strong> Los planes incluidos cubren <strong>gestión administrativa, financiera y operativa</strong> (reportes PDF/Excel, analítica y lectura de fotos de recibos/facturas). Si tu empresa requiere <strong>generación multimedia con IA</strong> (creación de imágenes, videos o audio), se cotiza y activa como <strong>módulo adicional</strong>.
+        <!-- Notas de Usuarios Adicionales y Generación Multimedia -->
+        <div style="margin: 0 0 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;">
+            <div style="padding: 16px 20px; background: #F0F9FF; border: 1.5px solid #BAE6FD; border-left: 4px solid #0767EC; border-radius: 12px; display: flex; align-items: flex-start; gap: 12px;">
+                <div style="font-size: 19px; line-height: 1.2; flex-shrink: 0;">👥</div>
+                <div style="font-size: 13.3px; color: #334155; line-height: 1.55;">
+                    <strong style="color: #0C2645;">Usuarios Internos y Adicionales ($490 MXN/mes + IVA):</strong> Cada plan incluye <strong>5, 10 o 20 usuarios internos</strong> (WhatsApp/Telegram) bajo uso justo operativo. Puedes añadir usuarios extra por <strong>$490 MXN/mes + IVA</strong> c/u. <span style="color:#64748B;">*En Enterprise 360, los clientes externos atendidos por Camila no consumen asientos internos.</span>
+                </div>
+            </div>
+            <div style="padding: 16px 20px; background: #FFFBEB; border: 1.5px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 12px; display: flex; align-items: flex-start; gap: 12px;">
+                <div style="font-size: 19px; line-height: 1.2; flex-shrink: 0;">🎨</div>
+                <div style="font-size: 13.3px; color: #334155; line-height: 1.55;">
+                    <strong style="color: #0C2645;">Nota sobre Generación Multimedia (Costo Adicional):</strong> Los planes cubren <strong>gestión administrativa, financiera y operativa</strong> (PDF/Excel, analítica y lectura de fotos de recibos/facturas). Si requieres <strong>generación multimedia con IA</strong> (imágenes, videos o audio), se cotiza como <strong>módulo adicional</strong>.
+                </div>
             </div>
         </div>
 
@@ -781,9 +792,13 @@
                             <input type="tel" class="form-control" id="contact-phone" placeholder="10 dígitos (ej. 4771234567)" maxlength="10" required>
                         </div>
                     </div>
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group">
                         <label>Correo Electrónico para Respaldo de Facturas y Reportes:</label>
                         <input type="email" class="form-control" id="contact-email" placeholder="direccion@tuempresa.com.mx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Usuarios Internos Adicionales ($490 MXN/mes + IVA c/u):</label>
+                        <input type="number" class="form-control" id="extra-users" min="0" max="50" value="0" oninput="updateUI()">
                     </div>
                 </div>
 
@@ -792,6 +807,10 @@
                     <div class="summary-row">
                         <span>Plan Seleccionado:</span>
                         <strong id="summary-plan-name">Plan 2: Célula Operativa Completa (5 Perfiles Tecnológicos)</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Usuarios Internos Incluidos:</span>
+                        <strong id="summary-users">10 usuarios internos autorizados</strong>
                     </div>
                     <div class="summary-row">
                         <span>Modalidad de Cobro:</span>
@@ -839,10 +858,13 @@
     let currentPlan = 'squad';
     let isAnnual = false;
 
+    const EXTRA_USER_MONTHLY = 490;
+    const EXTRA_USER_ANNUAL = 4900;
+
     const PLAN_DATA = {
-        core: { name: 'Plan 1: Célula Esencial (3 Perfiles Tecnológicos)', monthly: 4990, annual: 49900, humanCost: 64500 },
-        squad: { name: 'Plan 2: Célula Operativa Completa (5 Perfiles Tecnológicos)', monthly: 9990, annual: 99900, humanCost: 107500 },
-        enterprise: { name: 'Plan 3: Célula Integral 360 (10 Perfiles Tecnológicos)', monthly: 18990, annual: 189900, humanCost: 215000 }
+        core: { name: 'Plan 1: Core Directivo (3 Perfiles Tecnológicos)', users: 5, monthly: 4990, annual: 49900, humanCost: 64500 },
+        squad: { name: 'Plan 2: Célula Operativa Completa (5 Perfiles Tecnológicos)', users: 10, monthly: 9990, annual: 99900, humanCost: 107500 },
+        enterprise: { name: 'Plan 3: Enterprise 360 (10 Perfiles Tecnológicos)', users: 20, monthly: 18990, annual: 189900, humanCost: 215000 }
     };
 
     function toggleBilling() {
@@ -883,21 +905,31 @@
 
         // Resumen en formulario
         const p = PLAN_DATA[currentPlan];
-        const subtotal = isAnnual ? p.annual : p.monthly;
+        const extraEl = document.getElementById('extra-users');
+        const extraUsers = Math.max(0, Math.min(50, parseInt(extraEl ? extraEl.value : '0', 10) || 0));
+        const extraCost = extraUsers * (isAnnual ? EXTRA_USER_ANNUAL : EXTRA_USER_MONTHLY);
+        const subtotal = (isAnnual ? p.annual : p.monthly) + extraCost;
         const iva = subtotal * 0.16;
         const total = subtotal + iva;
 
         document.getElementById('summary-plan-name').innerText = p.name;
+        const usersText = extraUsers > 0
+            ? `${p.users} incluidos + ${extraUsers} adicionales (${p.users + extraUsers} usuarios totales)`
+            : `${p.users} usuarios internos autorizados`;
+        document.getElementById('summary-users').innerText = usersText;
         document.getElementById('summary-billing-cycle').innerText = isAnnual ? 'Anual Preferencial (2 Meses Gratis)' : 'Mensual Recurrente';
         document.getElementById('summary-subtotal').innerText = `$${subtotal.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN`;
         document.getElementById('summary-iva').innerText = `$${iva.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN`;
         document.getElementById('summary-total').innerText = `$${total.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN`;
 
         // Cálculo de ahorro vs humano
-        const humanCost = p.humanCost;
-        const monthlyEq = isAnnual ? (p.annual / 12) : p.monthly;
-        const saving = humanCost - monthlyEq;
-        document.getElementById('savings-amount').innerText = `$${Math.round(saving).toLocaleString('es-MX')}`;
+        const savingsEl = document.getElementById('savings-amount');
+        if (savingsEl) {
+            const humanCost = p.humanCost;
+            const monthlyEq = isAnnual ? (p.annual / 12) : p.monthly;
+            const saving = humanCost - monthlyEq;
+            savingsEl.innerText = `$${Math.round(saving).toLocaleString('es-MX')}`;
+        }
     }
 
     function handleCheckout(e) {
