@@ -1111,11 +1111,11 @@
         .uc-tabs-bar {
             position: relative;
             z-index: 2;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            max-width: 960px;
+            margin: 0 auto 30px;
+            gap: 10px;
         }
 
         .uc-tab-btn {
@@ -1124,14 +1124,15 @@
             color: #E2E8F0;
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
-            padding: 9px 14px;
-            font-size: 12.5px;
+            padding: 10px 16px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.22s ease;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 7px;
             white-space: nowrap;
         }
 
@@ -1486,6 +1487,9 @@
             .problem-grid, .flow-grid, .pricing-grid, .faq-grid {
                 grid-template-columns: 1fr;
             }
+            .uc-tabs-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
             .uc-panel.active {
                 grid-template-columns: 1fr;
             }
@@ -1512,6 +1516,7 @@
             header { padding: 14px 20px; }
             .hero, .section { padding: 50px 20px; }
             .hero h1 { font-size: 30px; }
+            .uc-tabs-bar { grid-template-columns: 1fr; }
             .footer-container { grid-template-columns: 1fr; }
             .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
         }
@@ -2093,6 +2098,7 @@
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('salud', this)">🩺 Médico · Almacén y Rentas QR</button>
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('inmo', this)">🏡 Inmobiliaria · Leads y CRM</button>
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('rest', this)">🍽️ Restaurante · Turnos y Mermas</button>
+                <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('fabrica', this)">📦 Fábrica · Pedidos, ERP y Fletes</button>
             </div>
 
             <!-- CASO 1: DESPACHO DE ARQUITECTURA (CAJA CHICA EN OBRA) -->
@@ -2651,6 +2657,119 @@
 
                     <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
                         <span>💬 Quiero controlar turnos y mermas en mi restaurante</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CASO 6: FÁBRICA DE EMPAQUES / CARTÓN (OC, ERP, DISEÑOS Y CARTA PORTE 3.1) -->
+            <div id="uc-panel-fabrica" class="uc-panel" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">📦 Manufactura y Fábrica de Cajas de Cartón</div>
+                        <h3 class="uc-title">Órdenes 24/7, Puente con tu ERP, Aprobación de Diseños y Carta Porte 3.1 en WhatsApp</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> Manufactura sobre pedido con medidas, calibres, suajes e impresión exacta: atención a clientes actúa como un "puente manual" saturado capturando órdenes a mano y respondiendo todo el día <em>"¿cómo va mi pedido?"</em> o <em>"¿ya salió el camión?"</em>.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Recepción de OC 24/7 y conexión con tu ERP actual <span class="uc-role-chip">Camila &amp; Mateo</span></h4>
+                                <p>Recibe órdenes recurrentes a cualquier hora con acuse inmediato y extrae OC, código de caja, medidas, millares, precio pactado y fecha. Se integra a tu ERP actual (SQL/ODBC/APIs) para validar en 1 clic — y si luego migras de ERP, clientes y equipo siguen operando igual en WhatsApp.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Aprobación ágil de suajes y artes de impresión <span class="uc-role-chip">Seguimiento Proactivo</span></h4>
+                                <p>Al subir un plano técnico o arte nuevo (ej. <em>CJ-REGIO-40x30</em>), Tecquio lo envía al cliente para confirmar respondiendo <strong>APROBAR</strong> y manda recordatorios automáticos a las 24 y 48 horas para no retrasar el calendario de máquinas.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Autoconsulta de pedidos y monitoreo de ruta con Carta Porte 3.1 <span class="uc-role-chip">Camila &amp; Diego</span></h4>
+                                <p>El cliente consulta por WhatsApp <em>"¿Qué estatus tiene mi orden #4500?"</em> y obtiene respuesta al segundo. Al cargar el flete, <strong>Diego (Logística)</strong> valida el Complemento Carta Porte 3.1, marca "En Ruta" y notifica chofer y placas al cliente.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>Control directivo de planta: Resumen Matutino (08:30 AM) <span class="uc-role-chip">Max · Dirección</span></h4>
+                                <p>Recibes en tu celular el tablero consolidado: órdenes procesadas (recurrentes vs. nuevas), diseños rezagados con &gt;48 hrs, viajes programados con cartas porte validadas y total de cajas programadas para embarque.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">⚡ Pre-registro sin errores</div>
+                            <div class="uc-outcome-desc">De 20 min tecleando códigos de OC a validación asistida en 1 clic.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🖨️ Máquinas sin esperas</div>
+                            <div class="uc-outcome-desc">Aprobación rápida de artes y suajes con recordatorios automáticos.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🚚 Entregas trazables 3.1</div>
+                            <div class="uc-outcome-desc">Autoconsulta 24/7 para clientes y fletes blindados con Carta Porte.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Planta Empaques (Camila, Diego &amp; Max)</div>
+                                <div class="uc-wa-status">En línea · Pedidos ERP + Logística 3.1</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-in">
+                                <span class="uc-msg-sender valeria">Camila · Seguimiento de Diseño</span>
+                                📦 Compartimos plano técnico y arte final de tu caja personalizada (<strong>Ref: CJ-REGIO-40x30</strong>). Confirma respondiendo <strong>APROBAR</strong> o indícanos ajustes.
+                                <span class="uc-msg-time">10:05 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Cliente Recurrente</span>
+                                APROBAR el diseño. ¿Y qué estatus tiene mi orden #4500?
+                                <span class="uc-msg-time">10:12 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in">
+                                <span class="uc-msg-sender clara">Camila + Diego · Logística &amp; Tráfico</span>
+                                ✅ Arte <strong>CJ-REGIO-40x30</strong> liberado a producción.<br>
+                                🚚 Tu <strong>orden #4500</strong> (5,000 cajas corrugadas) está terminada en almacén y programada en ruta mañana <strong>11:00 AM</strong> con <strong>Carta Porte 3.1</strong> validada.
+                                <span class="uc-msg-time">10:12 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender">Max · Resumen Operativo Fábrica (08:30 AM)</span>
+                                ☀️ <strong>Panorama Diario de Planta</strong><br>
+                                • Órdenes ayer: <strong>12 procesadas</strong> (9 recurrentes, 3 nuevas)<br>
+                                • Diseños pendientes: <strong>2 clientes &gt;48 hrs</strong> (recordatorios activos)<br>
+                                • Logística hoy: <strong>4 viajes</strong> · Cartas Porte 3.1 sin contingencias<br>
+                                • Embarques próximos 3 días: <strong>88,000 cajas</strong> programadas
+                                <span class="uc-msg-time">08:30 a. m.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Plan sugerido — Enterprise 360 ($18,990 MXN/mes + IVA):</strong> Incluye 20 usuarios internos y <strong>Camila 24/7 para todos tus clientes externos sin consumir asientos internos</strong>. Toda orden o liberación se valida con tu equipo.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero automatizar pedidos y logística en mi planta</span>
                         <span>→</span>
                     </a>
                 </div>
