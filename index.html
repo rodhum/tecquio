@@ -1114,7 +1114,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 30px;
         }
 
@@ -1124,14 +1124,14 @@
             color: #E2E8F0;
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
-            padding: 10px 17px;
-            font-size: 13px;
+            padding: 9px 14px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.22s ease;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             white-space: nowrap;
         }
 
@@ -2092,6 +2092,7 @@
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('retail', this)">🛍️ Comercial · CRM y Proyectos</button>
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('salud', this)">🩺 Médico · Almacén y Rentas QR</button>
                 <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('inmo', this)">🏡 Inmobiliaria · Leads y CRM</button>
+                <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('rest', this)">🍽️ Restaurante · Turnos y Mermas</button>
             </div>
 
             <!-- CASO 1: DESPACHO DE ARQUITECTURA (CAJA CHICA EN OBRA) -->
@@ -2537,6 +2538,119 @@
 
                     <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
                         <span>💬 Quiero acelerar las ventas de mi inmobiliaria</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CASO 5: RESTAURANTE (TURNOS, TABLETA PIN, RECEPCIÓN Y MERMAS) -->
+            <div id="uc-panel-rest" class="uc-panel" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">🍽️ Restaurantes y Hospitalidad</div>
+                        <h3 class="uc-title">Turnos 7 Días, Recepción Antifugas y Control Diario de Mermas en WhatsApp y Tableta</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> Alta rotación de personal, roles de lunes a domingo con cambios de último minuto, proveedores que cobran de más en puerta de servicio y mermas diarias que devoran el margen si no se detectan al día.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Horarios de meseros y cocina alineados a la LFT <span class="uc-role-chip">Sofía · Talento &amp; LFT</span></h4>
+                                <p>Parametriza mínimos por turno, rotación y descanso obligatorio de ley. Cuando un mesero solicita cambiar su sábado por WhatsApp, Sofía valida políticas internas y horas máximas permitidas y te entrega el rol semanal listo para aprobar y publicar.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Checador en tableta de casilleros (PIN) e incidencias por WhatsApp <span class="uc-role-chip">Web App Ligera</span></h4>
+                                <p>Sin instalar software ni hojas de papel: el equipo registra entrada y salida con su PIN en cualquier tableta básica sincronizada en vivo. Emergencias, retardos o incapacidades del IMSS se envían con foto por WhatsApp para ajustar pre-nómina y alertar al jefe de cocina.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Recepción antifugas con foto y semáforo diario de mermas <span class="uc-role-chip">Clara &amp; Leo</span></h4>
+                                <p>En puerta de servicio toman foto a la remisión: <strong>Clara</strong> coteja contra la orden de compra (alerta si el kilo subió $15 MXN o si el proveedor está en SAT 69-B). Al cierre, <strong>Leo</strong> cruza mermas reportadas contra ventas para detectar desperdicios o robo hormiga.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>Control total como dueño: Resumen Matutino (08:30 AM) <span class="uc-role-chip">Max · Dirección</span></h4>
+                                <p>Sin perseguir al capitán ni estar en cada apertura, cada mañana recibes en WhatsApp asistencia real, diferencias de precio en insumos, porcentaje de merma sobre venta neta y confirmación de turnos cubiertos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">📅 Turnos cubiertos 100%</div>
+                            <div class="uc-outcome-desc">Roles de fin de semana ordenados y en cumplimiento con la LFT.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🥩 Cero fugas en puerta</div>
+                            <div class="uc-outcome-desc">Alerta en caliente si el proveedor cobra de más o varía kilos.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">📉 Margen blindado al día</div>
+                            <div class="uc-outcome-desc">Semáforo diario de mermas y varianza real contra punto de venta.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Restaurante (Sofía, Clara, Leo &amp; Max)</div>
+                                <div class="uc-wa-status">En línea · Tableta PIN + Recepción + Mermas</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Jefe de Cocina · Puerta de Servicio</span>
+                                <div class="uc-photo-pill">📷 nota_remision_mariscos.jpg · Entrega diaria</div>
+                                Recepción de mariscos de hoy, favor de validar contra la orden de compra.
+                                <span class="uc-msg-time">7:15 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in">
+                                <span class="uc-msg-sender clara">Clara · Compras &amp; Recepción</span>
+                                ⚠️ <strong>Inconsistencia detectada:</strong> Precio por kilo por arriba de la OC pactada (diferencia total de <strong>$850 MXN</strong>). Proveedor sin alertas SAT 69-B. ¿Solicito ajuste antes de autorizar pago?
+                                <span class="uc-msg-time">7:15 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Capitán de Piso · Cierre</span>
+                                Cierre: se mermaron 2.5 kg de salsa y 3 postres por caducidad. Luis pidió cambiar turno del sábado.
+                                <span class="uc-msg-time">11:20 p. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender">Max · Resumen Matutino Restaurante (08:30 AM)</span>
+                                ☀️ <strong>Pulso Diario Operativo</strong><br>
+                                • Asistencia ayer: <strong>14 en tiempo</strong> · 1 retardo justificado cocina<br>
+                                • Insumos: 4 proveedores · <strong>1 diferencia de $850 MXN</strong> (mariscos)<br>
+                                • Mermas del día: <strong>2.1% sobre venta neta</strong> (meta ≤ 2.5%)<br>
+                                • Fin de semana: Rol cubierto 100% con descansos LFT asignados
+                                <span class="uc-msg-time">08:30 a. m.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Plan sugerido — Célula Operativa ($9,990 MXN/mes + IVA):</strong> Incluye Max, Sofía, Clara, Leo, Valeria y Bernardo + <strong>Web App de Asistencia para tableta</strong> (hasta 10 usuarios). Todo pago o cambio requiere tu aprobación.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero controlar turnos y mermas en mi restaurante</span>
                         <span>→</span>
                     </a>
                 </div>
