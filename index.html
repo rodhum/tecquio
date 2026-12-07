@@ -110,14 +110,15 @@
 
         .nav-links {
             display: flex;
-            gap: 28px;
+            gap: 22px;
             align-items: center;
         }
 
         .nav-link {
             color: #E2E8F0 !important;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 500;
+            white-space: nowrap;
             transition: color 0.2s ease;
         }
 
@@ -129,14 +130,16 @@
             background-color: var(--tecquio-red);
             color: var(--tecquio-white) !important;
             font-weight: 600;
-            font-size: 14px;
-            padding: 10px 22px;
+            font-size: 13.5px;
+            padding: 10px 20px;
             border-radius: 50px;
             box-shadow: var(--shadow-red);
             transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .header-cta:hover {
@@ -1065,7 +1068,415 @@
             color: #64748B;
         }
 
+        /* SECCIÓN CASOS DE USO REALES */
+        .usecases-section {
+            background: linear-gradient(145deg, #0C2645 0%, #081A30 100%);
+            color: var(--tecquio-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .usecases-section::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(7, 103, 236, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .usecases-section .section-header {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 34px;
+        }
+
+        .usecases-section .section-tag {
+            background: rgba(252, 187, 47, 0.14);
+            color: var(--tecquio-yellow);
+            border: 1px solid rgba(252, 187, 47, 0.35);
+        }
+
+        .usecases-section .section-header h2 {
+            color: var(--tecquio-white);
+        }
+
+        .usecases-section .section-header p {
+            color: #CBD5E1;
+        }
+
+        .uc-tabs-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .uc-tab-btn {
+            font-family: var(--tecquio-font);
+            background: rgba(255, 255, 255, 0.07);
+            color: #E2E8F0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 10px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .uc-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(252, 187, 47, 0.55);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .uc-tab-btn.active {
+            background: var(--tecquio-yellow);
+            color: var(--tecquio-navy-dark);
+            border-color: var(--tecquio-yellow);
+            box-shadow: 0 8px 22px rgba(252, 187, 47, 0.3);
+            font-weight: 700;
+        }
+
+        .uc-panel {
+            position: relative;
+            z-index: 2;
+            display: none;
+            background: var(--tecquio-white);
+            color: var(--tecquio-carbon);
+            border-radius: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .uc-panel.active {
+            display: grid;
+            grid-template-columns: 1.24fr 0.96fr;
+            animation: ucFadeIn 0.28s ease;
+        }
+
+        @keyframes ucFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .uc-content {
+            padding: 34px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .uc-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--tecquio-blue);
+            background: var(--tecquio-blue-light);
+            padding: 5px 12px;
+            border-radius: 999px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        .uc-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--tecquio-navy);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .uc-problem-box {
+            background: #FEF2F2;
+            border-left: 4px solid var(--tecquio-red);
+            border-radius: 0 12px 12px 0;
+            padding: 13px 16px;
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .uc-problem-box strong {
+            color: #991B1B;
+        }
+
+        .uc-steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .uc-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 13px;
+            padding: 13px 15px;
+            transition: border-color 0.2s ease;
+        }
+
+        .uc-step-item:hover {
+            border-color: #CBD5E1;
+        }
+
+        .uc-step-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: var(--tecquio-navy);
+            color: var(--tecquio-yellow);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .uc-step-body {
+            min-width: 0;
+        }
+
+        .uc-step-body h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--tecquio-navy);
+            margin-bottom: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .uc-role-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            background: var(--tecquio-blue-light);
+            color: var(--tecquio-blue);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .uc-step-body p {
+            font-size: 12.8px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .uc-outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 6px;
+        }
+
+        .uc-outcome-card {
+            background: linear-gradient(180deg, #F0FDF4 0%, #ECFDF5 100%);
+            border: 1px solid #BBF7D0;
+            border-radius: 12px;
+            padding: 11px 12px;
+        }
+
+        .uc-outcome-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 3px;
+        }
+
+        .uc-outcome-desc {
+            font-size: 11.4px;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .uc-visual-col {
+            background: linear-gradient(160deg, #0E223D 0%, #09172A 100%);
+            padding: 28px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .uc-wa-frame {
+            background: #0B141A;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .uc-wa-header {
+            background: #1F2C34;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .uc-wa-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tecquio-blue), #25D366);
+            color: white;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .uc-wa-name {
+            color: #E9EDEF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .uc-wa-status {
+            color: #8696A0;
+            font-size: 11px;
+        }
+
+        .uc-wa-body {
+            padding: 15px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: radial-gradient(circle at top right, rgba(7, 103, 236, 0.08), transparent 60%), #0B141A;
+        }
+
+        .uc-msg {
+            max-width: 92%;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.48;
+            color: #E9EDEF;
+        }
+
+        .uc-msg-out {
+            align-self: flex-end;
+            background: #005C4B;
+            border-top-right-radius: 3px;
+        }
+
+        .uc-msg-in {
+            align-self: flex-start;
+            background: #202C33;
+            border-top-left-radius: 3px;
+        }
+
+        .uc-msg-summary {
+            border-left: 3px solid var(--tecquio-yellow);
+            background: #18252E;
+        }
+
+        .uc-msg-sender {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--tecquio-yellow);
+        }
+
+        .uc-msg-sender.valeria { color: #60A5FA; }
+        .uc-msg-sender.clara { color: #34D399; }
+        .uc-msg-sender.user { color: #A7F3D0; }
+
+        .uc-photo-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 6px 9px;
+            margin-bottom: 6px;
+            font-size: 11px;
+            color: #D1FAE5;
+            font-weight: 600;
+        }
+
+        .uc-msg-time {
+            display: block;
+            text-align: right;
+            font-size: 9.8px;
+            color: rgba(233, 237, 239, 0.6);
+            margin-top: 4px;
+        }
+
+        .uc-hitl-box {
+            background: rgba(252, 187, 47, 0.1);
+            border: 1px solid rgba(252, 187, 47, 0.35);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 11.8px;
+            color: #FDE68A;
+            line-height: 1.45;
+        }
+
+        .uc-hitl-box strong {
+            color: #FFFFFF;
+        }
+
+        .uc-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--tecquio-red);
+            color: #FFFFFF !important;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: var(--shadow-red);
+            transition: all 0.2s ease;
+        }
+
+        .uc-cta-btn:hover {
+            background: var(--tecquio-red-hover);
+            transform: translateY(-2px);
+        }
+
         /* RESPONSIVE */
+        @media (max-width: 1180px) {
+            .nav-links { display: none; }
+        }
+
         @media (max-width: 992px) {
             .hero-container {
                 grid-template-columns: 1fr;
@@ -1074,6 +1485,18 @@
             .hero h1 { font-size: 36px; }
             .problem-grid, .flow-grid, .pricing-grid, .faq-grid {
                 grid-template-columns: 1fr;
+            }
+            .uc-panel.active {
+                grid-template-columns: 1fr;
+            }
+            .uc-outcomes-grid {
+                grid-template-columns: 1fr;
+            }
+            .uc-content {
+                padding: 26px 22px;
+            }
+            .uc-visual-col {
+                padding: 22px 18px;
             }
             .frictionless-box {
                 grid-template-columns: 1fr;
@@ -1108,10 +1531,11 @@
         </a>
 
         <nav class="nav-links">
-            <a href="#problema" class="nav-link">El Freno Operativo</a>
-            <a href="#friccion" class="nav-link">Integración Total</a>
-            <a href="#modulos" class="nav-link">Roles Tecnológicos</a>
+            <a href="#problema" class="nav-link">El Freno</a>
+            <a href="#friccion" class="nav-link">Integración</a>
+            <a href="#modulos" class="nav-link">Roles</a>
             <a href="#cobertura" class="nav-link">Impacto 360°</a>
+            <a href="#casos-uso" class="nav-link">Casos Reales</a>
             <a href="#proceso" class="nav-link">Cómo Funciona</a>
             <a href="#planes" class="nav-link">Planes</a>
         </nav>
@@ -1654,6 +2078,465 @@
         </div>
     </section>
 
+    <!-- SECCIÓN 4B: CASOS DE USO REALES EN ACCIÓN -->
+    <section class="section usecases-section" id="casos-uso">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Casos de Uso Reales en Acción</span>
+                <h2>Así Resuelve Tecquio Cuellos de Botella Reales</h2>
+                <p>El freno invisible se vive distinto en cada giro, pero se resuelve igual: transformando procesos lentos y manuales en flujos ordenados directamente desde el WhatsApp de tu equipo.</p>
+            </div>
+
+            <div class="uc-tabs-bar" role="tablist" aria-label="Casos de uso por industria">
+                <button type="button" class="uc-tab-btn active" role="tab" aria-selected="true" onclick="switchUseCaseTab('arq', this)">🏗️ Arquitectura · Caja Chica</button>
+                <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('retail', this)">🛍️ Comercial · CRM y Proyectos</button>
+                <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('salud', this)">🩺 Médico · Almacén y Rentas QR</button>
+                <button type="button" class="uc-tab-btn" role="tab" aria-selected="false" onclick="switchUseCaseTab('compras', this)">🏭 Industria · Compras y SAT</button>
+            </div>
+
+            <!-- CASO 1: DESPACHO DE ARQUITECTURA (CAJA CHICA EN OBRA) -->
+            <div id="uc-panel-arq" class="uc-panel active" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">🏗️ Despacho de Arquitectura y Construcción</div>
+                        <h3 class="uc-title">Caja Chica en Obra: Adiós a los Tickets Arrugados y al "Detective Contable" del Viernes</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> El residente de obra guarda tickets en la bolsa del pantalón, la tinta térmica se borra, no se solicita factura a tiempo y el viernes la administradora termina descifrando papeles arrugados en lugar de gestionar la empresa.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Registro fotográfico inmediato en la obra <span class="uc-role-chip">Lectura por WhatsApp</span></h4>
+                                <p>Al comprar en la tlapalería o ferretería, el arquitecto toma foto al ticket y añade una breve nota de voz o texto: <em>"Compra de pijas y silicón para Obra Pedregal"</em>. Tecquio extrae proveedor, fecha, conceptos y monto en segundos y respalda la imagen aunque el papel se moje o se rompa.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Detección preventiva de facturas y blindaje fiscal <span class="uc-role-chip">Valeria · Fiscal &amp; SAT</span></h4>
+                                <p>Sin esperar al viernes para notar que faltó facturar un gasto de $1,500 MXN: Valeria alerta en caliente si el proveedor factura en portal web antes de fin de mes, y al recibir el XML/PDF audita el CFDI 4.0 y verifica que el RFC no esté en listas negras del SAT (Art. 69-B / EFOS).</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Conciliación automática por obra durante la semana <span class="uc-role-chip">Saldo Vivo</span></h4>
+                                <p>Cada gasto queda clasificado automáticamente por <strong>residente, fecha y obra específica</strong> sin vaciar notas a mano en Excel. La plataforma mantiene el saldo en tiempo real: <em>Fondo asignado – gastos comprobados = saldo restante en obra</em>.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>El nuevo viernes de la administradora (y reembolso puntual el lunes) <span class="uc-role-chip">Max · Operaciones</span></h4>
+                                <p>El viernes por la tarde, Max entrega el corte consolidado listo para revisión humana. La administradora valida el cuadro limpio en minutos y el lunes a primera hora el reembolso sale aprobado y auditado, sin filas ni aclaraciones.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">⏱️ Viernes recuperado</div>
+                            <div class="uc-outcome-desc">La administradora pasa de descifrar tickets a supervisar cortes listos en minutos.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">📱 Cero fricción en campo</div>
+                            <div class="uc-outcome-desc">El residente no aprende software pesado; solo usa su cámara y WhatsApp.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🎯 Cuentas claras al centavo</div>
+                            <div class="uc-outcome-desc">Costo real de insumos emergentes asignado con precisión a cada obra y cliente.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Despacho Arq. (Max &amp; Valeria)</div>
+                                <div class="uc-wa-status">En línea · Bitácora Obra Pedregal</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Ing. Carlos · Residente de Obra</span>
+                                <div class="uc-photo-pill">📷 ticket_ferreteria_el_clavo.jpg · $1,500.00 MXN</div>
+                                Compra de pijas, silicón y discos de corte para <strong>Obra Pedregal</strong>.
+                                <span class="uc-msg-time">Mié 11:18 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in">
+                                <span class="uc-msg-sender valeria">Valeria · Fiscal &amp; SAT</span>
+                                ✅ Ticket digitalizado y cargado a <strong>Obra Pedregal ($1,500 MXN)</strong>.<br>
+                                🔔 <em>Alerta preventiva:</em> Ticket registrable. Tienes hasta fin de mes para tramitar el CFDI 4.0 en el portal del proveedor con el RFC del despacho.
+                                <span class="uc-msg-time">Mié 11:18 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender">Max · Corte Semanal Automático</span>
+                                📋 <strong>Resumen de Caja Chica — Obra Pedregal (Ing. Carlos)</strong><br>
+                                • Fondo asignado: <strong>$10,000 MXN</strong><br>
+                                • Gastos registrados: <strong>8 tickets comprobados ($6,450 MXN)</strong><br>
+                                • Facturas validadas ante el SAT: <strong>6</strong> (2 pendientes de portal)<br>
+                                • Saldo actual en obra: <strong>$3,550 MXN</strong><br>
+                                • Reembolso sugerido para el lunes: <strong>$6,450 MXN</strong><br><br>
+                                ¿Apruebas el corte para dejar lista la reposición del lunes?
+                                <span class="uc-msg-time">Vie 4:30 p. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Administradora del Despacho</span>
+                                Sí, aprobado el corte de Obra Pedregal. Queda listo para el lunes 👍
+                                <span class="uc-msg-time">Vie 4:34 p. m. ✓✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Supervisión Humana Obligatoria (Human-in-the-Loop):</strong> Tecquio compila, audita y cruza las cuentas, pero <strong>nunca dispersa dinero de forma autónoma</strong>. Tu equipo siempre revisa y aprueba el corte.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero probar un flujo así para mi negocio</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CASO 2: COMERCIALIZADORA / RETAIL B2B -->
+            <div id="uc-panel-retail" class="uc-panel" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">🛍️ Comercializadora y Retail B2B</div>
+                        <h3 class="uc-title">CRM Móvil en Piso de Tienda + Arranque Automático de Proyectos</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> Los contactos de expos o visitas comerciales se quedan en tarjetas sueltas y chats dispersos; cuando se cierra un cliente importante, ventas, diseño y operación se desalinean y los lanzamientos se retrasan.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Captura de prospectos en 5 segundos con foto <span class="uc-role-chip">CRM Móvil</span></h4>
+                                <p>El ejecutivo toma foto a una tarjeta de presentación o manda una nota de voz al salir de la junta. Tecquio registra empresa, contacto, interés y etapa del embudo sin formularios tediosos.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Seguimiento comercial y alertas de cartera fría <span class="uc-role-chip">Max &amp; Leo</span></h4>
+                                <p>El equipo recibe recordatorios oportunos cuando una propuesta lleva días sin respuesta, además de métricas claras de pipeline y probabilidad de cierre directamente en WhatsApp.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Trato ganado → Proyecto de arranque en 1 clic <span class="uc-role-chip">Tablero Gantt</span></h4>
+                                <p>Al marcar un cliente como ganado, se dispara automáticamente su proyecto de implementación con hitos, fechas compromiso, responsables y cronograma visual para todo el equipo.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>Detección temprana de bloqueos y Resumen Diario <span class="uc-role-chip">Dirección General</span></h4>
+                                <p>Si un permiso, material o alta de cadena se atora, Max escala la alerta a Dirección antes de que venza la fecha entrega y consolida el avance diario en un solo mensaje ejecutivo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">📈 Cero leads perdidos</div>
+                            <div class="uc-outcome-desc">Cada tarjeta y cotización queda registrada con seguimiento puntual.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🚀 Arranques a tiempo</div>
+                            <div class="uc-outcome-desc">Ventas y operaciones coordinadas desde el primer minuto del cierre.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">📊 Control en tiempo real</div>
+                            <div class="uc-outcome-desc">Dirección ve avances y bloqueos sin convocar juntas de estatus.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Célula Comercial &amp; Proyectos</div>
+                                <div class="uc-wa-status">En línea · CRM + Seguimiento Gantt</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Ejecutiva Comercial</span>
+                                <div class="uc-photo-pill">📷 tarjeta_comprador_cadena_nacional.jpg</div>
+                                Cerramos activación en 12 tiendas para mayo. ¡Trato ganado!
+                                <span class="uc-msg-time">Mar 1:12 p. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender">Max · Coordinación Operativa</span>
+                                🚀 <strong>Proyecto de Arranque Generado — Activación 12 Tiendas</strong><br>
+                                • 5 entregables programados en cronograma Gantt<br>
+                                • Responsables notificados: Diseño, Logística y Administración<br>
+                                • Primera fecha crítica: validación de materiales (Jueves 12:00 p. m.)<br><br>
+                                ¿Confirmas el envío del resumen de bienvenida al equipo?
+                                <span class="uc-msg-time">Mar 1:12 p. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Dirección Comercial</span>
+                                Sí, confirmado. Avísame si mañana hay algún bloqueo en permisos.
+                                <span class="uc-msg-time">Mar 1:15 p. m. ✓✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Control directivo sin microgestión:</strong> Las propuestas externas y cambios de alcance siempre requieren autorización explícita de tu equipo antes de enviarse.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero ver este flujo comercial en acción</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CASO 3: EQUIPO MÉDICO / ALMACÉN POR QR -->
+            <div id="uc-panel-salud" class="uc-panel" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">🩺 Equipo Médico, Rentas y Almacén</div>
+                        <h3 class="uc-title">Control de Inventario, Números de Serie y Taller por QR desde el Celular</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> Hojas de cálculo desactualizadas sobre qué equipo salió a renta, cuál regresó con falla a taller y qué accesorios faltan; pérdidas por rentas vencidas sin renovar y horas buscando números de serie.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Registro de entrada/salida con foto o QR <span class="uc-role-chip">Cero Captura Manual</span></h4>
+                                <p>Al entregar o recibir un equipo en hospital o bodega, el técnico escanea el código QR o envía foto de la etiqueta de serie y accesorios directo a WhatsApp.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Semáforo vivo de disponibilidad, rentas y taller <span class="uc-role-chip">Control de Activos</span></h4>
+                                <p>Cada unidad actualiza al instante su estado (<em>Disponible · En Renta · En Mantenimiento</em>) con evidencia fotográfica de las condiciones en las que salió y regresó.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Consultas instantáneas por voz o texto <span class="uc-role-chip">Max &amp; Leo</span></h4>
+                                <p>Ventas o Dirección preguntan en lenguaje natural: <em>"¿Cuántos concentradores libres hay hoy y qué rentas vencen esta semana?"</em> y reciben el reporte consolidado al momento.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>Alertas preventivas de renovación y mantenimiento <span class="uc-role-chip">Retención de Ingresos</span></h4>
+                                <p>Tecquio avisa con anticipación qué contratos de renta están por vencer para cobrar renovaciones a tiempo y calendarizar mantenimientos preventivos sin parar la operación.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🏷️ Trazabilidad por serie</div>
+                            <div class="uc-outcome-desc">Historial exacto de cliente, técnico, fechas y fotos de cada equipo.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🔧 Menos mermas y extravíos</div>
+                            <div class="uc-outcome-desc">Control estricto de accesorios, devoluciones y tiempos en taller.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">⚡ Respuesta en segundos</div>
+                            <div class="uc-outcome-desc">Ventas confirma disponibilidad real al cliente durante la llamada.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Almacén y Rentas</div>
+                                <div class="uc-wa-status">En línea · Control por Serie y QR</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Técnico de Campo</span>
+                                <div class="uc-photo-pill">📷 etiqueta_serie_OX-4082.jpg · Evidencia entrega</div>
+                                Entrega equipo OX-4082 con humidificador y cánula en Clínica Norte (renta 30 días).
+                                <span class="uc-msg-time">Lun 9:42 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in">
+                                <span class="uc-msg-sender clara">Max · Control de Almacén</span>
+                                ✅ <strong>Serie OX-4082</strong> actualizada a <strong>EN RENTA</strong> (Clínica Norte). Evidencia fotográfica archivada y recordatorio de renovación programado para el día 27.
+                                <span class="uc-msg-time">Lun 9:42 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Dirección Operativa</span>
+                                ¿Cuántos equipos libres quedan en bodega y qué rentas vencen esta semana?
+                                <span class="uc-msg-time">Lun 10:05 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender">Leo · Inventario en Vivo</span>
+                                📦 <strong>Disponibles en bodega:</strong> 7 unidades listas<br>
+                                🔧 <strong>En taller:</strong> 2 (entrega estimada mañana)<br>
+                                🔔 <strong>Rentas por vencer esta semana:</strong> 3 clientes ($18,900 MXN por renovar)
+                                <span class="uc-msg-time">Lun 10:05 a. m.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Evidencia auditable en cada movimiento:</strong> Solo usuarios autorizados registran salidas y ajustes; todo cambio queda con fecha, hora y responsable.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero ver el control de almacén en acción</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CASO 4: SERVICIOS / MANUFACTURA (COMPRAS TCO + SAT 69-B) -->
+            <div id="uc-panel-compras" class="uc-panel" role="tabpanel">
+                <div class="uc-content">
+                    <div>
+                        <div class="uc-eyebrow">🏭 Servicios, Industria y Manufactura</div>
+                        <h3 class="uc-title">Compras Antifraude con Comparativo TCO y Blindaje Preventivo SAT 69-B</h3>
+                        <div class="uc-problem-box">
+                            <strong>El freno invisible:</strong> Armar cuadros comparativos toma días, las compras urgentes se cierran sin negociar y existe el riesgo latente de pagar a un proveedor en listas negras del SAT (EFOS) y perder la deducibilidad.
+                        </div>
+                    </div>
+
+                    <div class="uc-steps-list">
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">1</div>
+                            <div class="uc-step-body">
+                                <h4>Reenvío directo de cotizaciones en PDF o foto <span class="uc-role-chip">Sin Captura</span></h4>
+                                <p>El área de compras reenvía 3 cotizaciones de proveedores al chat de Tecquio tal como llegan por correo o WhatsApp, sin capturar tablas en hojas de cálculo.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">2</div>
+                            <div class="uc-step-body">
+                                <h4>Cuadro comparativo TCO en segundos <span class="uc-role-chip">Clara · Compras</span></h4>
+                                <p>Clara homologa precios unitarios, flete, tiempos de entrega y condiciones de crédito para mostrar el <strong>Costo Total de Propiedad (TCO)</strong> real de cada propuesta.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">3</div>
+                            <div class="uc-step-body">
+                                <h4>Cruce automático contra listas negras SAT 69-B <span class="uc-role-chip">Valeria · Fiscal &amp; SAT</span></h4>
+                                <p>Antes de aprobar la compra, Valeria revisa el RFC de cada proveedor contra el listado Art. 69-B (EFOS) y detiene de inmediato cualquier proveedor riesgoso aunque parezca el más barato.</p>
+                            </div>
+                        </div>
+
+                        <div class="uc-step-item">
+                            <div class="uc-step-num">4</div>
+                            <div class="uc-step-body">
+                                <h4>Autorización directiva en una palabra <span class="uc-role-chip">Control HITL</span></h4>
+                                <p>Dirección revisa el cuadro limpio en su pantalla y responde <em>"Autorizo Proveedor B"</em> para generar el respaldo documental de la orden de compra 100% auditable.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-outcomes-grid">
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">💰 Ahorro real en compras</div>
+                            <div class="uc-outcome-desc">Decisiones basadas en costo total, crédito y tiempo de entrega real.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">🛡️ Cero riesgo EFOS (69-B)</div>
+                            <div class="uc-outcome-desc">Filtro fiscal preventivo antes de emitir un solo peso al proveedor.</div>
+                        </div>
+                        <div class="uc-outcome-card">
+                            <div class="uc-outcome-title">✅ Expediente listo</div>
+                            <div class="uc-outcome-desc">Cotizaciones, validación SAT y autorización guardadas en un solo lugar.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uc-visual-col">
+                    <div class="uc-wa-frame">
+                        <div class="uc-wa-header">
+                            <div class="uc-wa-avatar">T</div>
+                            <div>
+                                <div class="uc-wa-name">Tecquio · Compras &amp; Fiscal (Clara + Valeria)</div>
+                                <div class="uc-wa-status">En línea · Auditoría Pre-Compra</div>
+                            </div>
+                        </div>
+                        <div class="uc-wa-body">
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Jefe de Compras</span>
+                                <div class="uc-photo-pill">📎 3 cotizaciones PDF · Insumos Planta Qro</div>
+                                Clara, compárame estas 3 cotizaciones y que Valeria revise RFCs antes de pedir autorización.
+                                <span class="uc-msg-time">Jue 10:20 a. m. ✓✓</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-in uc-msg-summary">
+                                <span class="uc-msg-sender clara">Clara · Compras + Valeria · SAT</span>
+                                📊 <strong>Comparativo TCO — Insumos Planta Qro</strong><br>
+                                • Proveedor A: $42,800 · Contado · ⚠️ <strong>ALERTA SAT 69-B (Presunto EFOS)</strong><br>
+                                • <strong>Proveedor B (Recomendado): $44,100 · 30 días crédito · 24h · ✅ RFC Limpio</strong><br>
+                                • Proveedor C: $48,500 · 15 días · 5 días entrega · ✅ RFC Limpio<br><br>
+                                ¿Autorizas emitir Orden de Compra con <strong>Proveedor B</strong>?
+                                <span class="uc-msg-time">Jue 10:21 a. m.</span>
+                            </div>
+
+                            <div class="uc-msg uc-msg-out">
+                                <span class="uc-msg-sender user">Dirección General</span>
+                                ¡Qué bueno que detectaron al A! Autorizado Proveedor B.
+                                <span class="uc-msg-time">Jue 10:23 a. m. ✓✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uc-hitl-box">
+                        🛡️ <strong>Gobierno corporativo en tu bolsillo:</strong> Ninguna orden de compra ni transferencia se ejecuta sin autorización humana verificada.
+                    </div>
+
+                    <a href="#demo-whatsapp" onclick="openTecquioDemoModal(event)" class="uc-cta-btn">
+                        <span>💬 Quiero blindar mis compras y facturas</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SECCIÓN 5: CÓMO OPERA EN 3 PASOS -->
     <section class="section bg-light" id="proceso">
         <div class="container">
@@ -1854,6 +2737,7 @@
                     <li><a href="#problema">El Freno Operativo</a></li>
                     <li><a href="#friccion">Integración Total</a></li>
                     <li><a href="#cobertura">Impacto 360°</a></li>
+                    <li><a href="#casos-uso">Casos de Uso Reales</a></li>
                     <li><a href="#planes">Planes de Colaboración</a></li>
                     <li><a href="#faq">Preguntas Frecuentes</a></li>
                 </ul>
@@ -1923,6 +2807,23 @@
     </div>
 
     <script>
+        function switchUseCaseTab(caseId, btnEl) {
+            var panels = document.querySelectorAll('.uc-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active');
+            }
+            var btns = document.querySelectorAll('.uc-tab-btn');
+            for (var j = 0; j < btns.length; j++) {
+                btns[j].classList.remove('active');
+                btns[j].setAttribute('aria-selected', 'false');
+            }
+            var target = document.getElementById('uc-panel-' + caseId);
+            if (target) target.classList.add('active');
+            if (btnEl) {
+                btnEl.classList.add('active');
+                btnEl.setAttribute('aria-selected', 'true');
+            }
+        }
         function openTecquioDemoModal(e) {
             if (e) e.preventDefault();
             var m = document.getElementById('tecquio-demo-modal');
